@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "deep-breathing",
+      "description": "A calm person practicing deep breathing.",
+      "imageUrl": "https://images.unsplash.com/photo-1679576467817-18e276aa578d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWxtJTIwYnJlYXRoaW5nfGVufDB8fHx8MTc2NDIzNzA1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calm breathing"
+    },
+    {
+      "id": "mindful-walk",
+      "description": "A serene path in a forest for a mindful walk.",
+      "imageUrl": "https://images.unsplash.com/photo-1760700755874-d3e9f6967a90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzZXJlbmUlMjBmb3Jlc3R8ZW58MHx8fHwxNzY0MjI1OTY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "serene forest"
+    },
+    {
+      "id": "body-scan-meditation",
+      "description": "A person lying down peacefully during a body scan meditation.",
+      "imageUrl": "https://images.unsplash.com/photo-1631962758485-3fd6ab86e14a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZWFjZWZ1bCUyMG1lZGl0YXRpb258ZW58MHx8fHwxNzY0MTYwNDQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "peaceful meditation"
+    },
+    {
+      "id": "positive-affirmations",
+      "description": "Inspirational words written on a mirror.",
+      "imageUrl": "https://images.unsplash.com/photo-1536363521351-bf653405d5ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aW5zcGlyYXRpb25hbCUyMHdvcmRzfGVufDB8fHx8MTc2NDIzNzA1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "inspirational words"
+    },
+    {
+      "id": "guided-imagery",
+      "description": "A beautiful, tranquil beach scene.",
+      "imageUrl": "https://images.unsplash.com/photo-1726161652875-2c58c6abc0ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0cmFucXVpbCUyMGJlYWNofGVufDB8fHx8MTc2NDIxOTU5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tranquil beach"
+    },
+    {
+      "id": "stretching-routine",
+      "description": "A person doing gentle stretching exercises.",
+      "imageUrl": "https://images.unsplash.com/photo-1758272421829-7028296dee8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnZW50bGUlMjBzdHJldGNoaW5nfGVufDB8fHx8MTc2NDIzNzA1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gentle stretching"
+    }
+  ]
 }
