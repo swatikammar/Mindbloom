@@ -18,27 +18,51 @@ import {z} from 'genkit';
 // Define the input schema for the personalized resource recommendation flow
 const PersonalizedResourceInputSchema = z.object({
   mood: z.string().describe('The current mood of the user.'),
-  conversationHistory: z.string().describe('The recent conversation history of the user.'),
-  trackedData: z.string().describe('Any tracked data, such as sleep patterns or activity levels.'),
+  conversationHistory: z
+    .string()
+    .describe('The recent conversation history of the user.'),
+  trackedData: z
+    .string()
+    .describe('Any tracked data, such as sleep patterns or activity levels.'),
 });
-export type PersonalizedResourceInput = z.infer<typeof PersonalizedResourceInputSchema>;
+export type PersonalizedResourceInput = z.infer<
+  typeof PersonalizedResourceInputSchema
+>;
 
 // Define the output schema for the personalized resource recommendation flow
 const PersonalizedResourceOutputSchema = z.object({
-  recommendations: z.array(
-    z.object({
-      title: z.string().describe('The title of the recommended resource.'),
-      description: z.string().describe('A brief description of the resource.'),
-      link: z.string().describe('A link to the resource.'),
-      type: z.enum(['article', 'exercise', 'support_group']).describe('The type of resource.'),
-    })
-  ).describe('A list of personalized resource recommendations.'),
+  recommendations: z
+    .array(
+      z.object({
+        title: z.string().describe('The title of the recommended resource.'),
+        description: z
+          .string()
+          .describe(
+            'A brief description of the resource. This is used for articles and support groups.'
+          )
+          .optional(),
+        steps: z
+          .array(z.string())
+          .describe(
+            'A list of guided steps for the exercise. This is only used for recommendations of type `exercise`.'
+          )
+          .optional(),
+        link: z.string().describe('A link to the resource.'),
+        type: z
+          .enum(['article', 'exercise', 'support_group'])
+          .describe('The type of resource.'),
+      })
+    )
+    .describe('A list of personalized resource recommendations.'),
 });
-export type PersonalizedResourceOutput = z.infer<typeof PersonalizedResourceOutputSchema>;
-
+export type PersonalizedResourceOutput = z.infer<
+  typeof PersonalizedResourceOutputSchema
+>;
 
 // Define the Genkit flow for personalized resource recommendations
-export async function getPersonalizedRecommendations(input: PersonalizedResourceInput): Promise<PersonalizedResourceOutput> {
+export async function getPersonalizedRecommendations(
+  input: PersonalizedResourceInput
+): Promise<PersonalizedResourceOutput> {
   return personalizedResourceRecommendationsFlow(input);
 }
 
@@ -54,7 +78,10 @@ Tracked Data: {{{trackedData}}}
 
 Consider resources such as articles, exercises, and support groups. Be specific and provide actionable recommendations.
 
-Format the resources in a JSON array of objects. Each object should have a title, description, link and a type (article, exercise or support_group).`,
+- For recommendations of type 'exercise', provide a 'steps' array with clear, guided steps.
+- For 'article' and 'support_group', provide a 'description'.
+
+Format the resources in a JSON array of objects. Each object should have a title, link, type, and either a description or a steps array.`,
 });
 
 const personalizedResourceRecommendationsFlow = ai.defineFlow(

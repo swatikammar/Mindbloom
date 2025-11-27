@@ -18,7 +18,8 @@ export interface MoodEntry {
 
 export interface Recommendation {
   title: string;
-  description: string;
+  description?: string;
+  steps?: string[];
   link: string;
   type: 'article' | 'exercise' | 'support_group';
 }
