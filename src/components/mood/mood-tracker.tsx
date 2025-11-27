@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import type { MoodEntry } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { format } from 'date-fns';
+import { ClientOnly } from '@/components/client-only';
 
 const moods = [
   { level: 1, label: 'Awful', icon: Frown },
@@ -151,7 +152,9 @@ export function MoodTracker({ initialHistory }: { initialHistory: MoodEntry[] })
                   {React.createElement(moods.find(m => m.level === entry.level)?.icon || Meh, { className: "h-5 w-5 text-primary" })}
                   <span className="font-medium">{entry.mood}</span>
                 </div>
-                <span className="text-sm text-muted-foreground">{format(new Date(entry.date), 'PP p')}</span>
+                <ClientOnly>
+                  <span className="text-sm text-muted-foreground">{format(new Date(entry.date), 'PP p')}</span>
+                </ClientOnly>
               </div>
             ))}
           </div>
